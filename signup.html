@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - POSTCARE</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+  <div class="signup-container">
+    <h1>Create Your POSTCARE Account</h1>
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="Enter Username" required>
+      <input type="email" id="email" placeholder="Enter Email" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <input type="tel" id="phone" placeholder="Enter Phone Number" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // Preload two users in localStorage (only if not already stored)
+    if (!localStorage.getItem("users")) {
+      const defaultUsers = [
+        { username: "Smriti Nanda", email: "smriti45@gmail.com", password: "5678", phone: "99224XXXXX" },
+        { username: "Sakshi Kumari", email: "sakshi45@gmail.com", password: "5678", phone: "99224XXXXX" }
+      ];
+      localStorage.setItem("users", JSON.stringify(defaultUsers));
+    }
+
+    const signupForm = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      // Check if email already exists
+      const existingUser = users.find(user => user.email === email);
+      if (existingUser) {
+        message.textContent = "This email is already registered. Please log in instead.";
+        message.style.color = "orange";
+        return;
+      }
+
+      // Add new user to storage
+      users.push({ username, email, password, phone });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // Mark signup complete
+      localStorage.setItem("signedUp", "true");
+
+      message.textContent = "Account created successfully!";
+      message.style.color = "limegreen";
+
+      // Redirect to login page after 2 seconds
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>

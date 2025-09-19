@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WELLNEXUS</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@800&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    /* Extra spacing for button */
+    .get-started-btn {
+      display: inline-block;
+      margin-top: 20px; /* ✅ Added space below tagline */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="WELLNEXUS Logo" class="logo">
+      <span class="company-name">WELLNEXUS</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">WELLNEXUS</h1>
+      <p class="hero-tagline">
+        You focus on healing, we’ll take care of the rest — WELLNEXUS is with you, every step of the way.
+      </p>
+      <a href="signup.html" class="get-started-btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Background Image Slider -->
+  <div class="slider">
+    <div class="slide slide1"></div>
+    <div class="slide slide2"></div>
+    <div class="slide slide3"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 WELLNEXUS. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    /* ===== Background Slider ===== */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => slide.style.opacity = i === index ? '1' : '0');
+    }
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+    showSlide(currentSlide);
+    setInterval(nextSlide, 5000);
+
+    /* ===== Preload Users in LocalStorage ===== */
+    if (!localStorage.getItem("users")) {
+      const defaultUsers = [
+        { username: "Smriti Nanda", email: "smriti45@gmail.com", password: "5678", phone: "99224XXXXX" },
+        { username: "Sakshi Kumari", email: "sakshi45@gmail.com", password: "5678", phone: "99224XXXXX" }
+      ];
+      localStorage.setItem("users", JSON.stringify(defaultUsers));
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellNexus Consultation Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Landing page -->
+  <div class="landing" id="landing">
+    <h1>Welcome to WellNexus</h1>
+    <button id="getStarted" class="btn">Get Started</button>
+  </div>
+
+  <!-- Main form page -->
+  <div class="form-page hidden" id="formPage">
+    <h1 class="brand">WellNexus</h1>
+    <form class="consultation-form">
+      <div class="form-group">
+        <label for="hospital">Hospital Name</label>
+        <input type="text" id="hospital" placeholder="Enter hospital name">
+      </div>
+
+      <div class="form-group">
+        <label for="doctor">Your Doctor</label>
+        <input type="text" id="doctor" placeholder="Enter your doctor’s name">
+      </div>
+
+      <div class="form-group">
+        <label for="history">History of Patients</label>
+        <textarea id="history" placeholder="Enter relevant patient history"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="symptoms">Symptoms</label>
+        <textarea id="symptoms" placeholder="Describe your symptoms"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="medication">Medication</label>
+        <textarea id="medication" placeholder="List your medications"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="lifestyle">Lifestyle</label>
+        <textarea id="lifestyle" placeholder="Describe lifestyle factors (diet, exercise, etc.)"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="questions">Questions for the Doctors</label>
+        <textarea id="questions" placeholder="Write down your questions for the doctor"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="followup">Follow-up & Practical Details</label>
+        <textarea id="followup" placeholder="Enter details about follow-up, missed doses, etc."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Toggle pages
+    const getStarted = document.getElementById('getStarted');
+    const landing = document.getElementById('landing');
+    const formPage = document.getElementById('formPage');
+
+    getStarted.addEventListener('click', () => {
+      landing.style.display = 'none';
+      formPage.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

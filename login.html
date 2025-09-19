@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In - POSTCARE</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>Log In</h1>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Enter Email" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <button type="submit">Log In</button>
+    </form>
+    <p id="message"></p>
+    <p id="signupPrompt" style="display:none;">
+      Don't have an account? <a href="signup.html">Sign Up here</a>
+    </p>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const signupPrompt = document.getElementById("signupPrompt");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+
+      const existingUser = users.find(user => user.email === email);
+
+      if (!existingUser) {
+        message.textContent = "No account found with this email.";
+        message.style.color = "red";
+        signupPrompt.style.display = "block";
+        return;
+      }
+
+      if (existingUser.password !== password) {
+        message.textContent = "Incorrect password. Please try again.";
+        message.style.color = "red";
+        return;
+      }
+
+      // Successful login
+      localStorage.setItem("loggedInUser", existingUser.username);
+      message.textContent = "Login successful! Redirecting...";
+      message.style.color = "limegreen";
+
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
